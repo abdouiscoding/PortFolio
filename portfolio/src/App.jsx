@@ -10,10 +10,10 @@ import {
   Sun,
   Mail
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaFileAlt, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaFileAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 
-function App() {
+function Portfolio() {
   const [imagepopup, setImagePopup] = useState(false);
   const [zoomedimage, setZoomedimage] = useState('');
   const [Projects, setProjects] = useState([
@@ -148,18 +148,14 @@ function App() {
         <MdEmail/>
         <span> abderrahimferdi.work@gmail.com</span>
       </div>
-      <div className='contacts'>
+      <a className='contacts' href="https://github.com/abdouiscoding" target="_blank" rel="noreferrer">
         <FaGithub/>
-        <span> https://github.com/abdouiscoding</span>
-      </div>
-      <div className='contacts'>
+        <span>GitHub</span>
+      </a>
+      <a className='contacts' href="https://www.linkedin.com/in/abderrahim-ferdi-57585a32b/" target="_blank" rel="noreferrer">
         <FaLinkedin/>
-        <span> Not Added Yet</span>
-      </div>
-      <div className='contacts'>
-        <FaInstagram/>
-        <span> Not Added Yet</span>
-      </div>
+        <span>LinkedIn</span>
+      </a>
     </div>
     {imagepopup && (
       <div className="Overlay" onClick={()=>setImagePopup(false)}>
@@ -170,6 +166,22 @@ function App() {
     )}
     </>
   );
+}
+
+function NotFoundPage() {
+  return (
+    <main className="not-found">
+      <p className="not-found-code">404</p>
+      <h1>This page doesn’t exist</h1>
+      <p>The address may be incorrect, or the page may have moved.</p>
+      <a className="home-button" href="/">Back to home</a>
+    </main>
+  );
+}
+
+function App() {
+  const isHomePage = window.location.pathname === "/" || window.location.pathname === "/index.html";
+  return isHomePage ? <Portfolio /> : <NotFoundPage />;
 }
 
 export default App
